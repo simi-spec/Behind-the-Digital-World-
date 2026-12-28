@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Behind the Digital World — An Interactive Cybersecurity Explorable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Source+Serif+4:wght@600;700&display=swap">
+<style>
+:root{--bg:#fbfbfa;--panel:#ffffff;--panel2:#f1f2f4;--ink:#1b1d21;--muted:#565b63;--cyan:#1f4e9c;--blue:#1f4e9c;--gold:#8a5a00;--pink:#a8262f;--green:#23703f;--line:#d5d7db;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Source Sans 3',system-ui,sans-serif;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer}.noise{position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#9edcff 0.7px,transparent .7px);background-size:24px 24px;z-index:-1}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,56px);background:#fbfbfaf2;backdrop-filter:blur(16px);border-bottom:1px solid #d5d7db}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.02em}.brandmark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07111d;font-weight:900}
+.top-actions{display:flex;gap:10px;align-items:center}.progress-wrap{width:120px;height:5px;border-radius:9px;background:#d5d7db;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .4s}.progress-label{font-size:12px;color:var(--muted)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:#ffffff;color:var(--ink);font-size:13px}
+.hero{min-height:88vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:70px clamp(20px,8vw,120px);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:650px;height:650px;border-radius:50%;background:radial-gradient(circle,#1a647c55,transparent 65%);right:-100px;top:-80px;filter:blur(12px)}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,78px);line-height:1.02;letter-spacing:-.055em;margin:18px 0 22px;max-width:720px}
+.gradient{background:linear-gradient(100deg,#f2fbff 10%,var(--cyan) 55%,#8db4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,20px);color:#1b1d21;max-width:610px}
+.primary{border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(110deg,var(--cyan),#8bb7ff);color:#06111b;font-weight:850;box-shadow:0 10px 35px #5ee4dc25;transition:transform .2s,filter .2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.secondary{border:1px solid #a9adb5;border-radius:12px;padding:12px 17px;background:#f1f2f4;color:var(--ink);font-weight:700}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-art{min-height:410px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;border:1px solid #4f9cb555;border-radius:50%;animation:rotate 28s linear infinite}.orbit.one{width:360px;height:360px}.orbit.two{width:470px;height:470px;animation-direction:reverse;animation-duration:38s}
+@keyframes rotate{to{transform:rotate(360deg)}}.core{width:130px;height:130px;border-radius:34px;display:grid;place-items:center;background:linear-gradient(145deg,#1e536a,#10263b);border:1px solid #68dcd8;box-shadow:0 0 75px #48d9d755;z-index:2;font-size:42px}
+.node{position:absolute;width:64px;height:64px;border-radius:20px;background:#f1f2f4;border:1px solid #a9adb5;display:grid;place-items:center;box-shadow:var(--shadow);font-size:24px;z-index:3}.n1{top:8%;left:46%}.n2{right:3%;top:45%}.n3{bottom:6%;left:44%}.n4{left:4%;top:43%}.n5{left:20%;top:10%}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan);animation:float 3s ease-in-out infinite}.s1{top:24%;left:28%}.s2{bottom:23%;right:24%;animation-delay:1s}.s3{top:60%;left:16%;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-18px);opacity:.45}}
+.intro-strip{display:flex;gap:25px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:34px}.intro-strip span:before{content:"✦";color:var(--cyan);margin-right:8px}
+.chapter-nav{display:flex;gap:8px;overflow:auto;padding:16px clamp(16px,5vw,70px);border-top:1px solid #d5d7db;border-bottom:1px solid #d5d7db;background:#f1f2f4;position:sticky;top:58px;z-index:15}
+.chapter-nav button{white-space:nowrap;border:1px solid transparent;background:transparent;color:#565b63;padding:8px 12px;border-radius:9px;font-size:13px}.chapter-nav button.active{color:var(--cyan);background:#e6edf8;border-color:#a9adb5}
+main{max-width:1160px;margin:auto;padding:30px 22px 100px}.chapter{padding:70px 0 80px;border-bottom:1px solid #d5d7db;scroll-margin-top:130px}
+.chapter-head{display:grid;grid-template-columns:90px 1fr;gap:22px;align-items:start;margin-bottom:32px}.chapter-no{font-size:13px;color:var(--cyan);font-weight:900;letter-spacing:.12em;padding-top:12px}.chapter h2{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.04em;margin:0 0 12px}.chapter-head p{margin:0;color:var(--muted);max-width:760px}
+.lab{background:linear-gradient(145deg,#0e2031,#0a1927);border:1px solid #d5d7db;border-radius:22px;padding:clamp(16px,3vw,30px);box-shadow:var(--shadow);margin:28px 0}
+.lab-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.lab-title{font-weight:850}.tag{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--cyan);border:1px solid #a9adb5;border-radius:99px;padding:5px 9px}
+.explain{color:#1b1d21;max-width:780px}.small{font-size:13px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#ffffff;border:1px solid #d5d7db;border-radius:16px;padding:18px}.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
+.flow{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:24px 0}.step{background:#f1f2f4;border:1px solid #a9adb5;border-radius:13px;padding:13px 15px;min-width:105px;text-align:center;font-size:13px}.step b{display:block;font-size:22px;margin-bottom:3px}.arrow{color:var(--cyan);font-size:22px}
+button.action{background:#f1f2f4;border:1px solid #a9adb5;border-radius:10px;color:var(--ink);padding:10px 14px;font-weight:700}button.action:hover{background:#e4e6e9}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.result{margin-top:15px;padding:14px 16px;background:#f1f2f4;border-left:3px solid var(--cyan);border-radius:8px;color:#1b1d21;min-height:48px}
+input[type=text]{background:#ffffff;border:1px solid #a9adb5;border-radius:9px;padding:11px 12px;color:var(--ink);width:min(100%,380px)}
+.range-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.range-row input{accent-color:var(--cyan);width:min(330px,100%)}
+.packet-lane{height:94px;position:relative;background:linear-gradient(90deg,#0a1b2b,#f1f2f4);border:1px solid #d5d7db;border-radius:15px;margin:20px 0;overflow:hidden}
+.packet-lane:before{content:"";position:absolute;left:7%;right:7%;top:46px;height:2px;background:#a9adb5}
+.packet{position:absolute;top:34px;left:7%;width:28px;height:26px;border-radius:7px;background:var(--cyan);box-shadow:0 0 20px #65e5e0;transition:left 1.3s ease;z-index:2}
+.lane-labels{position:absolute;inset:8px 7%;display:flex;justify-content:space-between;font-size:11px;color:#565b63}
+.hash-box{font:12px ui-monospace,monospace;word-break:break-all;color:var(--cyan);background:#f1f2f4;padding:12px;border-radius:9px;border:1px solid #d5d7db;min-height:45px}
+.meter{height:10px;background:#e4e6e9;border-radius:20px;overflow:hidden;margin:12px 0}.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold),var(--green));transition:width .3s}
+.email{background:#f2f5f8;color:#1d2934;border-radius:13px;padding:18px;max-width:580px;font-size:14px}.email .from{color:#526170;border-bottom:1px solid #d8e0e7;padding-bottom:10px;margin-bottom:12px}.email button{background:#e4ebf2;border:1px solid #9baaba;color:#1b2b38;border-radius:7px;padding:6px 9px;margin:4px}
+.email .suspicious{background:#fff0d7;border:1px dashed #bd8427;padding:2px 4px;border-radius:4px}
+.network{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:center;position:relative}
+.device{border:1px solid #a9adb5;background:#f1f2f4;border-radius:14px;padding:15px 8px;text-align:center;cursor:pointer;transition:.2s;min-height:92px}.device:hover,.device.selected{border-color:var(--cyan);background:#e6edf8;transform:translateY(-2px)}.device .emoji{font-size:25px;display:block}.device small{color:#565b63}
+.firewall-state{font-weight:800;color:var(--green)}.firewall-state.blocked{color:var(--pink)}
+.message-stage{display:grid;grid-template-columns:1fr 1fr;gap:12px}.message-card{background:#ffffff;border:1px solid #d5d7db;border-radius:12px;padding:14px}.message-card strong{display:block;color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.soc-alert{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px;border:1px solid #d5d7db;border-radius:11px;background:#ffffff;margin:9px 0}.severity{font-size:10px;font-weight:900;letter-spacing:.1em;padding:4px 7px;border-radius:6px}.high{background:#f8e3e4;color:#8c1d26}.medium{background:#f9edd0;color:#6f4800}.low{background:#dff0e5;color:#1c5c33}
+.quiz-options{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.quiz-options button{flex:1;min-width:120px}
+footer{padding:45px 22px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{min-height:310px;transform:scale(.8);margin:-15px 0}.orbit.one{width:280px;height:280px}.orbit.two{width:350px;height:350px}.chapter-head{grid-template-columns:1fr;gap:4px}.grid2,.grid3{grid-template-columns:1fr}.network{grid-template-columns:repeat(2,1fr)}.top-actions .progress-wrap{width:65px}.message-stage{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* print-style theme */
+:root{color-scheme:light}
+h1,h2,h3,.brand,.lab-title{font-family:'Source Serif 4',Georgia,serif}
+h1{font-weight:700;letter-spacing:-.015em;line-height:1.08}
+.chapter h2{font-weight:600;letter-spacing:-.01em}
+.noise,.hero:before{display:none}
+.gradient{background:none;color:inherit;-webkit-text-fill-color:currentColor}
+.eyebrow,.tag,.message-card strong,.severity,.chapter-no{text-transform:none;letter-spacing:0}
+.eyebrow,.tag,.message-card strong{font-weight:600;font-size:14px}
+.tag{border:0;padding:0;color:var(--muted)}
+.brandmark,.progress{background:var(--blue);color:#fff;border-radius:4px}
+.primary{background:var(--blue);color:#fff;box-shadow:none;border-radius:6px;font-weight:700}
+.secondary{background:#fff;border-radius:6px}
+.primary:hover{transform:none}
+.pill,.chapter-nav button,button.action,input[type=text]{border-radius:6px}
+.lab{background:#fff;border-radius:8px}
+.card,.packet-lane,.device,.email,.soc-alert,.message-card,.step{border-radius:6px}
+.packet-lane{background:var(--panel2)}
+.packet,.spark{box-shadow:none;border-radius:3px}
+.core{background:var(--blue);border:0;box-shadow:none;border-radius:50%}
+.node{background:#fff;border-radius:50%}
+.orbit{border-color:#c3c7ce}
+.meter>i{background:var(--blue)}
+.email{background:#fff;border:1px solid #a9adb5}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">↗</div><span>BEHIND THE DIGITAL WORLD</span></div>
+  <div class="top-actions"><span class="progress-label" id="progressLabel">0 / 7 explored</span><div class="progress-wrap"><div class="progress" id="progress"></div></div><button class="pill" id="resetBtn">↺ Reset</button></div>
+</header>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">An interactive cybersecurity explorable</div>
+    <h1>The internet has a hidden side. <span class="gradient">Let's look inside.</span></h1>
+    <p class="lead">Every click, password and message travels through systems working behind the scenes. Discover how they work, experiment with the technology, and learn how to protect it.</p>
+    <div class="hero-buttons"><button class="primary" onclick="goTo('chapter1')">Start exploring <span>→</span></button><button class="secondary" onclick="goTo('chapter6')">Jump to the SOC</button></div>
+    <div class="intro-strip"><span>7 guided chapters</span><span>Hands-on experiments</span><span>Learn by exploring</span></div>
+  </div>
+  <div class="hero-art" aria-label="Illustration of connected digital devices">
+    <div class="orbit one"></div><div class="orbit two"></div><div class="core">⌘</div>
+    <div class="node n1">🌐</div><div class="node n2">🖥️</div><div class="node n3">📱</div><div class="node n4">🔒</div><div class="node n5">☁️</div>
+    <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
+  </div>
+</section>
+<nav class="chapter-nav" aria-label="Chapter navigation">
+  <button class="active" data-target="chapter1">01 · The web</button><button data-target="chapter2">02 · Passwords</button><button data-target="chapter3">03 · Threats</button><button data-target="chapter4">04 · Networks</button><button data-target="chapter5">05 · Encryption</button><button data-target="chapter6">06 · The SOC</button><button data-target="chapter7">07 · Your mission</button>
+</nav>
+<main>
+<section class="chapter" id="chapter1">
+ <div class="chapter-head"><div class="chapter-no">CHAPTER 01</div><div><h2>What happens when you visit a website?</h2><p>You type a name. A whole chain of computers quietly gets to work. Follow a request from your device to a website and back again.</p></div></div>
+ <div class="lab">
+  <div class="lab-top"><div class="lab-title">Follow a website request</div><span class="tag">Interactive journey</span></div>
+  <p class="explain">A website name is easy for people to remember. Computers use IP addresses to find servers. DNS (the Domain Name System) helps translate between the two.</p>
+  <div class="flow" id="webFlow"><div class="step"><b>💻</b>Your device</div><span class="arrow">→</span><div class="step"><b>📖</b>DNS lookup</div><span class="arrow">→</span><div class="step"><b>🗄️</b>Web server</div><span class="arrow">→</span><div class="step"><b>📄</b>Website data</div></div>
+  <div class="packet-lane"><div class="lane-labels"><span>Your device</span><span>DNS</span><span>Server</span><span>Back to you</span></div><div class="packet" id="packet"></div></div>
+  <button class="primary" id="sendRequest">Send a request →</button><div class="result" id="requestResult" aria-live="polite">Ready? Send a pretend request to see each step happen.</div>
+ </div>
+ <div class="grid2">
+  <div class="card"><h3>What is DNS?</h3><p>Think of DNS like your contacts list. You remember a name; your device needs the matching network address.</p></div>
+  <div class="card"><h3>What is a server?</h3><p>A computer that provides information or services to other computers. A website's files are delivered from a server to your browser.</p></div>
+ </div>
+</section>
+<section class="chapter" id="chapter2">
+ <div class="chapter-head"><div class="chapter-no">CHAPTER 02</div><div><h2>Passwords: a tiny key with a big job</h2><p>Passwords help prove that you are you. But how should a service protect them, and what makes an account harder to break into?</p></div></div>
+ <div class="lab">
+  <div class="lab-top"><div class="lab-title">Build a stronger passphrase</div><span class="tag">Try it yourself</span></div>
+  <p class="explain">Type a made-up example, not a real password. This local demo gives general feedback about length and variety. It does not send or store what you type.</p>
+  <input type="text" id="passwordInput" placeholder="Try: river-lantern-orbit-72" autocomplete="off">
+  <div class="meter"><i id="strengthMeter"></i></div><div id="strengthText" class="small">Your passphrase feedback will appear here.</div>
+  <div class="result" id="passwordTip">Tip: a longer, unique passphrase is usually easier to remember and harder to guess than a short, reused password.</div>
+ </div>
+ <div class="lab">
+  <div class="lab-top"><div class="lab-title">Watch a password become a hash</div><span class="tag">Visual concept</span></div>
+  <p class="explain">Services should not keep a readable copy of your password. A cryptographic hash function turns input into a fixed-length output. Real systems use dedicated password-hashing methods with salts and adjustable work factors.</p>
+  <div class="grid2"><div class="card"><h3>Example input</h3><input type="text" id="hashInput" value="hello-world" aria-label="Example text to hash"></div><div class="card"><h3>Illustrative hash</h3><div class="hash-box" id="hashOutput">Click generate to see a demo fingerprint.</div></div></div>
+  <button class="action" id="hashBtn" style="margin-top:14px">Generate demo fingerprint</button>
+  <div class="result">A hash is designed to be one-way. This simple demo is only a visual illustration, not a secure password-storage system.</div>
+ </div>
+ <div class="grid3"><div class="card"><h3>Unique</h3><p>Use a different password for every important account.</p></div><div class="card"><h3>Multi-factor</h3><p>Add another proof, such as an authenticator approval or security key.</p></div><div class="card"><h3>Password manager</h3><p>Let a trusted manager create and remember unique passwords.</p></div></div>
+</section>
+<section class="chapter" id="chapter3">
+ <div class="chapter-head"><div class="chapter-no">CHAPTER 03</div><div><h2>Inside a cyber threat</h2><p>Not every threat looks like a dramatic movie hack. Many begin with an ordinary-looking message, a misleading link or an unsafe download.</p></div></div>
+ <div class="lab">
+  <div class="lab-top"><div class="lab-title">Can you inspect this email?</div><span class="tag">Phishing spotter</span></div>
+  <p class="explain">This is a fictional training example. Inspect the sender, wording and link. Select the clues that make you cautious.</p>
+  <div class="email"><div class="from">From: <b>Account Support</b> &lt;security-alert@examp1e.invalid&gt;<br>To: You<br>Subject: URGENT — your account will close today</div><p>Hello customer,</p><p>We noticed a problem. <b>Verify your account immediately</b> or access may be suspended. Do not contact support.</p><p><span class="suspicious">https://examp1e.invalid/verify-now</span></p><p>Thank you,<br>Account Team</p></div>
+  <div class="quiz-options"><button class="action clue" data-clue="sender">Inspect sender</button><button class="action clue" data-clue="pressure">Inspect wording</button><button class="action clue" data-clue="link">Inspect link</button></div>
+  <div class="result" id="clueResult" aria-live="polite">Choose a clue to investigate. You can inspect all three.</div>
+ </div>
+ <div class="grid3"><div class="card"><h3>Malware</h3><p>Software designed to perform harmful or unwanted actions on a device.</p></div><div class="card"><h3>Ransomware</h3><p>A type of malware that can lock access to files or systems and demand payment.</p></div><div class="card"><h3>Social engineering</h3><p>Manipulating people into revealing information or taking unsafe actions.</p></div></div>
+ <div class="card" style="margin-top:14px"><h3>A useful habit</h3><p>Pause before clicking. Check the sender using a trusted contact method, visit services through their official app or typed address, and ask a trusted person or IT team if unsure.</p></div>
+</section>
+<section class="chapter" id="chapter4">
+ <div class="chapter-head"><div class="chapter-no">CHAPTER 04</div><div><h2>A network is a conversation</h2><p>Devices communicate by sending data across networks. Explore the parts, then see how a firewall can apply rules to traffic.</p></div></div>
+ <div class="lab">
+  <div class="lab-top"><div class="lab-title">Explore a small network</div><span class="tag">Clickable map</span></div>
+  <p class="explain">Select a device to learn its role. This is a simplified network, not a map of the public internet.</p>
+  <div class="network">
+   <button class="device" data-device="laptop"><span class="emoji">💻</span><b>Laptop</b><br><small>Client device</small></button>
+   <button class="device" data-device="router"><span class="emoji">📡</span><b>Router</b><br><small>Moves traffic</small></button>
+   <button class="device" data-device="firewall"><span class="emoji">🧱</span><b>Firewall</b><br><small>Applies rules</small></button>
+   <button class="device" data-device="server"><span class="emoji">🗄️</span><b>Server</b><br><small>Provides a service</small></button>
+  </div>
+  <div class="result" id="deviceInfo">Select a device above to reveal what it does.</div>
+ </div>
+ <div class="lab">
+  <div class="lab-top"><div class="lab-title">Firewall: allow or block?</div><span class="tag">Rule experiment</span></div>
+  <p class="explain">A firewall checks network traffic against rules. Choose what the organisation's policy should do with this fictional incoming connection.</p>
+  <div class="grid2"><div class="card"><h3>Incoming request</h3><p>Source: unknown external network<br>Destination: internal admin page<br>Connection: not expected</p></div><div class="card"><h3>Policy choice</h3><p>Should this request reach the internal admin page?</p><div class="quiz-options"><button class="action" id="allowTraffic">Allow</button><button class="action" id="blockTraffic">Block</button></div></div></div>
+  <div class="result" id="firewallResult">Choose a policy action to see the outcome.</div>
+ </div>
+</section>
+<section class="chapter" id="chapter5">
+ <div class="chapter-head"><div class="chapter-no">CHAPTER 05</div><div><h2>Encryption: turning a secret into a puzzle</h2><p>Encryption makes information unreadable to anyone who does not have the right key. Try a tiny toy cipher, then see the idea behind modern encryption.</p></div></div>
+ <div class="lab">
+  <div class="lab-top"><div class="lab-title">Try a shift cipher</div><span class="tag">Interactive experiment</span></div>
+  <p class="explain">A shift cipher moves each letter a chosen number of places in the alphabet. It is easy to understand but not secure for real communication.</p>
+  <div class="grid2"><div class="card"><h3>Your message</h3><input id="plainText" type="text" value="HELLO DIGITAL WORLD" maxlength="60"></div><div class="card"><h3>Choose the shift</h3><div class="range-row"><input id="shiftRange" type="range" min="1" max="25" value="3"><b id="shiftValue">3</b></div><p class="small">Move the slider to change the key.</p></div></div>
+  <div class="message-stage" style="margin-top:14px"><div class="message-card"><strong>Plaintext</strong><span id="plainPreview">HELLO DIGITAL WORLD</span></div><div class="message-card"><strong>Ciphertext</strong><span id="cipherPreview" style="color:var(--cyan)">KHOOR GLJLWDO ZRUOG</span></div></div>
+  <div class="result">In real encryption, algorithms are much stronger and keys are managed carefully. The important idea: the key controls who can turn ciphertext back into readable information.</div>
+ </div>
+ <div class="grid3"><div class="card"><h3>Plaintext</h3><p>The original readable information.</p></div><div class="card"><h3>Ciphertext</h3><p>The encrypted, unreadable-looking result.</p></div><div class="card"><h3>Decryption</h3><p>Using the correct key to recover the original information.</p></div></div>
+</section>
+<section class="chapter" id="chapter6">
+ <div class="chapter-head"><div class="chapter-no">CHAPTER 06</div><div><h2>Inside a Security Operations Centre</h2><p>Now that you understand the building blocks, meet the people and tools that help an organisation spot trouble and respond safely.</p></div></div>
+ <div class="lab">
+  <div class="lab-top"><div class="lab-title">A day in the SOC</div><span class="tag">Analyst workspace</span></div>
+  <p class="explain">A Security Operations Centre (SOC) monitors systems, investigates alerts and coordinates responses. An alert is a clue, not proof. Analysts gather context before deciding what it means.</p>
+  <div class="grid2">
+   <div class="card"><h3>Incoming events</h3>
+    <div class="soc-alert"><span>Several failed sign-ins to one account</span><span class="severity medium">MEDIUM</span></div>
+    <div class="soc-alert"><span>Approved software update completed</span><span class="severity low">LOW</span></div>
+    <div class="soc-alert"><span>Unexpected admin sign-in at unusual time</span><span class="severity high">HIGH</span></div>
+   </div>
+   <div class="card"><h3>Analyst's checklist</h3><p>1. Confirm which account and device are involved.</p><p>2. Compare with normal activity and approved changes.</p><p>3. Check related logs and report through the response process.</p><p>4. Follow the organisation's authorised containment plan.</p></div>
+  </div>
+  <div class="result" id="socResult">Select an alert to investigate it.</div>
+  <div class="quiz-options"><button class="action socPick" data-soc="failed">Investigate failed sign-ins</button><button class="action socPick" data-soc="update">Review software update</button><button class="action socPick" data-soc="admin">Investigate admin sign-in</button></div>
+ </div>
+ <div class="grid3"><div class="card"><h3>Monitor</h3><p>Collect signals from devices, applications and networks.</p></div><div class="card"><h3>Investigate</h3><p>Connect evidence to understand what may have happened.</p></div><div class="card"><h3>Respond</h3><p>Coordinate safe, authorised actions and document the outcome.</p></div></div>
+</section>
+<section class="chapter" id="chapter7">
+ <div class="chapter-head"><div class="chapter-no">CHAPTER 07</div><div><h2>Your first analyst mission</h2><p>Bring the ideas together. Read the fictional situation, make a decision and learn from the explanation.</p></div></div>
+ <div class="lab">
+  <div class="lab-top"><div class="lab-title">Mission: The unusual sign-in</div><span class="tag">Final challenge</span></div>
+  <p class="explain">A staff member reports an account notification they do not recognise. The security team sees a sign-in from an unfamiliar location, followed by an attempt to access a shared folder. What should happen first?</p>
+  <div class="card"><h3>What would you recommend?</h3><div class="quiz-options" style="flex-direction:column"><button class="action mission" data-answer="a">A. Ignore it. One alert is probably nothing.</button><button class="action mission" data-answer="b">B. Verify with the account owner through a trusted channel and investigate related logs.</button><button class="action mission" data-answer="c">C. Publicly post the account details to warn everyone.</button></div><div class="result" id="missionResult" aria-live="polite">Choose your first step.</div></div>
+ </div>
+ <div class="lab" style="text-align:center">
+  <div class="eyebrow">You made it through</div><h2 style="font-size:clamp(28px,4vw,42px);margin:10px 0">The digital world is less mysterious now.</h2><p class="explain" style="margin:0 auto 20px">You explored how websites connect, how accounts are protected, how threats work, how networks move data, why encryption matters and how analysts investigate alerts.</p><button class="primary" onclick="goTo('chapter1')">Explore again ↺</button>
+ </div>
+</section>
+</main>
+<footer>BEHIND THE DIGITAL WORLD · Learn the systems. Understand the risks. Protect what matters.<br><span class="small">All scenarios are fictional, educational simulations. No network traffic is sent and no real systems are tested.</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const completed=new Set();
+function mark(id){completed.add(id);$('progressLabel').textContent=`${completed.size} / 7 explored`;$('progress').style.width=(completed.size/7*100)+'%';}
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+document.querySelectorAll('.chapter-nav button').forEach(b=>b.addEventListener('click',()=>{goTo(b.dataset.target);document.querySelectorAll('.chapter-nav button').forEach(x=>x.classList.toggle('active',x===b));}));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){let id=e.target.id;let n=Number(id.replace('chapter',''));mark(n);document.querySelectorAll('.chapter-nav button').forEach(b=>b.classList.toggle('active',b.dataset.target===id));}}),{threshold:.35});
+document.querySelectorAll('.chapter').forEach(s=>observer.observe(s));
+$('resetBtn').addEventListener('click',()=>{completed.clear();$('progressLabel').textContent='0 / 7 explored';$('progress').style.width='0%';goTo('home');});
+let requestStep=0;const requestLines=['Your browser checks whether it already knows the server address.','DNS looks up the domain name and returns an IP address.','Your device sends a request across the network to the server.','The server sends website data back; your browser builds the page.'];
+$('sendRequest').addEventListener('click',()=>{const p=$('packet');requestStep=0;p.style.transition='none';p.style.left='7%';$('requestResult').textContent=requestLines[requestStep];$('sendRequest').disabled=true;$('sendRequest').textContent='Request travelling…';let positions=['7%','34%','64%','91%'];function next(){if(requestStep<3){p.style.transition='left 1.1s ease';p.style.left=positions[requestStep+1];$('requestResult').textContent=requestLines[requestStep];requestStep++;setTimeout(next,1250);}else{$('requestResult').textContent=requestLines[3]+' You have completed the journey.';$('sendRequest').disabled=false;$('sendRequest').textContent='Send another request ↻';}}setTimeout(next,100);});
+$('passwordInput').addEventListener('input',e=>{let v=e.target.value,score=0;if(v.length>=12)score+=35;if(v.length>=18)score+=20;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))score+=15;if(/[0-9]/.test(v))score+=10;if(/[^A-Za-z0-9]/.test(v))score+=10;if(new Set(v).size>v.length*.55)score+=10;score=Math.min(score,100);$('strengthMeter').style.width=score+'%';let label=score<35?'Try a longer, less predictable passphrase.':score<65?'Getting there — add length and avoid familiar patterns.':'Good direction — keep it unique and consider a password manager plus MFA.';$('strengthText').textContent=label+' (rough guide, not a security guarantee)';$('passwordTip').textContent=v.length?'Length: '+v.length+' characters. '+label:'Tip: a longer, unique passphrase is usually easier to remember and harder to guess than a short, reused password.';});
+function demoHash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}let out='';for(let i=0;i<8;i++){h^=h>>>13;h=Math.imul(h,0x5bd1e995);out+=(h>>>0).toString(16).padStart(8,'0');}return out;}
+$('hashBtn').addEventListener('click',()=>{$('hashOutput').textContent=demoHash($('hashInput').value||'')+'  (demo only)';});
+const clues={sender:'The sender address uses a lookalike spelling: “examp1e” uses the number 1 where a letter l might be expected. Verify the sender independently.',pressure:'Urgent threats and demands to act immediately are common pressure tactics. A real service should let you verify through its official app or support channel.',link:'The link uses a lookalike domain and an unfamiliar destination. Do not open it; visit the service using its known official address instead.'};
+document.querySelectorAll('.clue').forEach(b=>b.addEventListener('click',()=>{$('clueResult').textContent=clues[b.dataset.clue];b.style.borderColor='var(--cyan)';}));
+const deviceInfo={laptop:'Your laptop is a client: it runs apps and requests services from other devices.',router:'A router forwards data between networks. At home, it often connects your local devices to your internet provider.',firewall:'A firewall applies traffic rules. It can allow, reject or monitor connections based on policy.',server:'A server provides a resource or service, such as a website, file share or login system.'};
+document.querySelectorAll('.device').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.device').forEach(x=>x.classList.toggle('selected',x===b));$('deviceInfo').textContent=deviceInfo[b.dataset.device];}));
+$('allowTraffic').addEventListener('click',()=>{$('firewallResult').innerHTML='<span class="firewall-state blocked">Policy review: do not allow.</span> An unexpected external request to an internal admin page should be blocked or denied pending verification. Real firewall rules must follow the organisation’s documented policy.';});
+$('blockTraffic').addEventListener('click',()=>{$('firewallResult').innerHTML='<span class="firewall-state">Good decision.</span> The request is unexpected and targets a sensitive internal page. Blocking it follows a cautious default until an authorised need is confirmed.';});
+function caesar(s,n){return s.toUpperCase().replace(/[A-Z]/g,c=>String.fromCharCode((c.charCodeAt(0)-65+n)%26+65));}
+function updateCipher(){let n=Number($('shiftRange').value),v=$('plainText').value;$('shiftValue').textContent=n;$('plainPreview').textContent=v.toUpperCase();$('cipherPreview').textContent=caesar(v,n);}
+$('shiftRange').addEventListener('input',updateCipher);$('plainText').addEventListener('input',updateCipher);
+const soc={failed:'Several failed sign-ins can indicate a forgotten password, a misconfigured service or someone guessing credentials. Check the account owner, timing, source context and whether a successful sign-in followed. Do not assume the alert alone proves an attack.',update:'An approved software update is often expected activity. Check that it matches the change schedule and comes from the trusted software process, then document it.',admin:'An unusual administrator sign-in deserves prompt investigation because admin accounts have powerful access. Verify the person through a trusted channel, review related logs and follow the authorised incident process.'};
+document.querySelectorAll('.socPick').forEach(b=>b.addEventListener('click',()=>{$('socResult').textContent=soc[b.dataset.soc];}));
+document.querySelectorAll('.mission').forEach(b=>b.addEventListener('click',()=>{$('missionResult').textContent=b.dataset.answer==='b'?'Correct. Verify the report using a trusted channel, then review related sign-in and access logs. Follow the organisation’s incident-response process and limit access only through authorised procedures.':'Not the safest choice. Avoid ignoring a possible account compromise or exposing private details. Verify the report securely and investigate the related evidence.';document.querySelectorAll('.mission').forEach(x=>x.style.borderColor=x===b?'var(--cyan)':'');}));
+</script>
+</body>
+</html>
